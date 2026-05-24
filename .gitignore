@@ -1,0 +1,4 @@
+node_modules/
+.DS_Store
+data/raw/build.log
+*.log
