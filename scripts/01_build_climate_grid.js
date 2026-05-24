@@ -130,10 +130,24 @@ function insolation(latDeg, fx, fy) {
 }
 
 // ---------------------------------------------------------------- snow model
-// snowfall_in = A * exp(k * elev_m), anchored at (1344m,22in) and (2700m,300in)
-const SNOW_K = Math.log(300 / 22) / (2700 - 1344);
-const SNOW_A = 22 / Math.exp(SNOW_K * 1344);
-const snowfallIn = (elevM) => SNOW_A * Math.exp(SNOW_K * elevM);
+// Average annual snowfall (in) vs. elevation (m) — saturating piecewise-linear curve
+// calibrated to Reno/Sierra normals (replaces an exponential that overshot at the summit).
+// Anchors: Reno airport ~4,400 ft -> 22"; Sky Tavern/Mt Rose Hwy ~8,000 ft -> 250";
+// Mt Rose ski ~8,850 ft -> 350"; Mt Rose summit ~10,800 ft -> ~480" (then flat).
+const SNOW_ANCHORS = [
+  [1340, 22], [1700, 50], [2100, 120], [2450, 250], [2700, 350], [3000, 430], [3300, 480],
+];
+function snowfallIn(elevM) {
+  const a = SNOW_ANCHORS;
+  if (elevM <= a[0][0]) return a[0][1];
+  if (elevM >= a[a.length - 1][0]) return a[a.length - 1][1];
+  for (let i = 1; i < a.length; i++) {
+    if (elevM <= a[i][0]) {
+      const [e0, s0] = a[i - 1], [e1, s1] = a[i];
+      return s0 + ((s1 - s0) * (elevM - e0)) / (e1 - e0);
+    }
+  }
+}
 
 // ---------------------------------------------------------------- main
 const RENO_GHI = 5.5; // kWh/m2/day, flat-surface annual avg (high-desert baseline)
