@@ -1,0 +1,44 @@
+{
+  "generated": "2026-05-24T22:03:43.753Z",
+  "bbox": {
+    "minLon": -119.93,
+    "minLat": 39.3,
+    "maxLon": -119.7,
+    "maxLat": 39.48
+  },
+  "cells": 1980,
+  "sun": {
+    "range": [
+      3.23,
+      6.14
+    ],
+    "tertiles": [
+      5.11,
+      5.41
+    ],
+    "quintiles": [
+      4.83,
+      5.19,
+      5.36,
+      5.47
+    ],
+    "unit": "kWh/m2/day (modeled)"
+  },
+  "snow": {
+    "range": [
+      22,
+      791
+    ],
+    "tertiles": [
+      33,
+      67
+    ],
+    "quintiles": [
+      27,
+      38,
+      54,
+      136
+    ],
+    "unit": "in/yr (modeled)"
+  }
+}
